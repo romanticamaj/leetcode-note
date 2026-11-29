@@ -12,6 +12,32 @@ std::string sub = s.substr(start, length);
 const auto& v = m.at(key);  // const map/unordered_map 不能用 []，要用 .at()
 ```
 
+## Class：巢狀型別與宣告順序
+
+供成員宣告使用的巢狀 `struct`，建議先在 `private` 定義，再寫使用它的成員。`private`／`public` 控制存取權限，不是「前面的 public 看不到後面的 private」。
+
+```cpp
+class Solution {
+private:
+    struct Node { int value; }; // 先定義型別
+
+public:
+    Node makeNode() { return Node{0}; } // 回傳型別需要先看得到 Node 的宣告
+};
+
+class LaterType {
+public:
+    // Node makeNode(); // ❌ 此處 Node 尚未宣告，不能直接用作前置回傳型別
+    int read() {
+        Node node{0};   // ✅ 類別內的成員函式本體可以使用後面定義的巢狀型別
+        return node.value;
+    }
+
+private:
+    struct Node { int value; };
+};
+```
+
 ## Useful
 
 ```cpp
@@ -107,6 +133,12 @@ double s = std::sqrt(n);
 std::fill(v.begin(), v.end(), value);
 std::memset(arr, 0, sizeof(arr));  // only works correctly for 0 or -1
 
+// ===== Character Initialization =====
+char c = '\0';   // 常見初始化：null character，數值為 0，可表示尚未選定字元
+// char c = 0;   // 等價寫法；與上面擇一
+// char c = '';  // ❌ 編譯錯誤：empty character literal，char 沒有「空字元」值
+// 注意：'\0' 不同於數字字元 '0'；空字串則是 ""
+
 // ===== Character Conversion =====
 
 // ASCII arithmetic: '0'-'9' are contiguous (48-57)
@@ -126,6 +158,29 @@ s += c;                           // amortized O(1)
 std::reverse(s.begin(), s.end()); // 最後一次 O(n)
 
 // ===== String Operations =====
+
+// C++11 起，std::string::operator[] 可讀取結尾位置，得到 null character。
+// 前提：s 是 std::string；不適用於 vector，也不適用於 s.at(s.size())。
+char terminator = s[s.size()]; // ✅ 合法，值為 '\0'（空字串也適用）
+// s[index]; // ⚠️ index > s.size() 時越界，屬於未定義行為（C++11–23）。
+// 不要將 s[s.size()] 改成非 '\0' 的值，也不要將這個位置當作一般字元使用。
+
+std::string str = "123";
+// if (str) { ... } // ❌ std::string 不能直接轉成 bool，會編譯錯誤
+if (!str.empty()) { /* 字串非空 */ }
+
+// Join non-empty words with ' '（C++14；需要 <numeric>、<string>）
+// 假設 sol 的每個元素都非空；若允許空元素，應按元素位置決定是否插入分隔符。
+std::string joined = std::accumulate(sol.begin(), sol.end(), std::string{},
+    [](auto a, const auto& b) {
+        if (!a.empty()) a += ' ';
+        a += b;
+        return a; // 回傳新的累積值，由 accumulate 接回
+    });
+// accumulator 用 by value 可修改自己的副本，並相容 C++20 的 move 傳入。
+// 也可用 const auto& a，但要另建字串再修改，並以值回傳結果。
+// 避免 auto& a：C++20 起傳入 std::move(acc)，non-const lvalue reference 無法綁定。
+// 這不代表 lambda 一律不能用 reference；輸入元素 b 可以用 const reference。
 
 // O(1) space comparison - avoids creating temporary substring
 // exactly compare at start_pos_s for target_length with target
