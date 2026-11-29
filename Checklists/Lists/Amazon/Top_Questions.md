@@ -28,10 +28,10 @@
 
 ## 完整清單（LeetCode 回傳順序）
 
-- [ ] **2357.** [Make Array Zero by Subtracting Equal Amounts](https://leetcode.com/problems/make-array-zero-by-subtracting-equal-amounts/) — 🟢 Easy · Hash Set / Greedy
+- [x] **2357.** [Make Array Zero by Subtracting Equal Amounts](https://leetcode.com/problems/make-array-zero-by-subtracting-equal-amounts/) — 🟢 Easy · Hash Set / Greedy
 - [x] **138.** [Copy List with Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/) — 🟡 Medium · Linked List / Hash Map · <sub>✔ 2026-09-21</sub>
-- [ ] **767.** [Reorganize String](https://leetcode.com/problems/reorganize-string/) — 🟡 Medium · Greedy / Heap
-- [ ] **140.** [Word Break II](https://leetcode.com/problems/word-break-ii/) — 🔴 Hard · Backtracking / Memoization
+- [x] **767.** [Reorganize String](https://leetcode.com/problems/reorganize-string/) — 🟡 Medium · Greedy / Heap
+- [x] **140.** [Word Break II](https://leetcode.com/problems/word-break-ii/) — 🔴 Hard · Backtracking / Memoization
 - [ ] **863.** [All Nodes Distance K in Binary Tree](https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/) — 🟡 Medium · Tree / BFS / DFS
 - [x] **994.** [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/) — 🟡 Medium · Multi-source BFS · <sub>✔ 2026-09-22</sub>
 - [x] **273.** [Integer to English Words](https://leetcode.com/problems/integer-to-english-words/) — 🔴 Hard · String / Simulation · <sub>✔ 2026-11-05</sub>
