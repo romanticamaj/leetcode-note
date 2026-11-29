@@ -250,6 +250,7 @@ A curated list of must-do problems that build core competencies. Completing thes
 
 - 🟡 LeetCode 355. Design Twitter
   - Top-k：用固定大小 min-heap 維持最新 10 則，超過容量時淘汰最舊者；取出後反轉成由新到舊。另可用 max-heap 做 k-way merge，兩者的 heap 語義不同。
+- 🟡 🔴 LeetCode 767. Reorganize String
 
 ### K-way Merge（多路合併）
 
@@ -384,6 +385,8 @@ Problems that require integrating multiple advanced techniques. These are excell
   - String Manipulation + Topological Sort
 - 🔴 🟡 LeetCode 224. Basic Calculator
   - String Manipulation + State Design + Recursion
+- 🔴 140. Word Break II
+  - DFS / Backtracking + Trie
 
 ### Followup Possible (Multiple Solutions)
 
