@@ -463,3 +463,14 @@ Problems that require integrating multiple advanced techniques. These are excell
 - 🟡 LeetCode 189. Rotate Array
 - 🟡 🔴 LeetCode 15. 3Sum
 - 🟢 🟡 LeetCode 162. Find Peak Element
+
+## Observation Skills Training
+
+練習先從目標與限制找出關鍵性質，再選擇演算法；重做時先推導觀察與正確性，不只重寫程式。
+
+- LeetCode 1567. Maximum Length of Subarray With Positive Product
+  - Zero-Delimited Segmentation + Negative-Count Parity + Boundary Trimming
+  - **觀察問題**：只問乘積正負，需要保留乘積大小嗎？零如何切斷候選區間？奇數個負數時，如何在保持連續的前提下裁切邊界？
+- LeetCode 2222. Number of Ways to Select Buildings
+  - Middle-Element Contribution Counting + Prefix/Suffix Counts
+  - **觀察問題**：每組答案能否依唯一的中間位置分組？固定中間後，左右選擇是否獨立，能否用兩側候選數相乘計算貢獻？

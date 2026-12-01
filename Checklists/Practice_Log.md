@@ -2,6 +2,38 @@
 
 ---
 
+## 2026-12-01
+
+- 1567. Maximum Length of Subarray With Positive Product
+
+**心得**：
+- 1567：完全是靠提示……而且這根本是益智題吧？沒有得到這個觀察，根本也寫不出來，會一路往 dynamic programming 去想。怎麼感覺腦袋僵化了……只能套解題套路？一開始直接衝進去 Kadane's 直接死。
+  - 如果整段含奇數個負數，總乘積會是負數；但只要再少一個負數，就會是正，所以原本那樣算乘積會漏東西。最後完成以零切段、依負數奇偶與首尾負數位置決定最長長度的版本。有點茫茫然。
+
+**LLM 點評**：
+model: GPT-6
+- 1567：技巧摘要：Zero-Delimited Segmentation + Negative-Count Parity + Boundary Trimming。依提供的最終程式推理正確，記為提示後完成；本次未編譯或執行。零不可能位於合法子陣列內，因此將陣列切成互不跨越的非零區段。負數個數為偶數時整段最長；為奇數時，合法子陣列不可能同時包含第一個與最後一個負數，否則包含整段所有負數仍為奇數。因此只需比較「刪除前綴直到第一個負數（含）」與「刪除後綴直到最後一個負數（含）」兩個最長候選。不是任意刪掉一個負數：答案必須連續。單一負數區段回傳 0，連續零與尾端虛擬切點也能正確處理。
+  - 外層掃描 O(n)；posLength 雖有內層迴圈，但每段至多額外從兩端各掃一次，各非零段互不重疊，總時間仍為 O(n)、輔助空間 O(1)。right == n 是結算末段的虛擬切點，短路判斷避免讀取 nums[n]。
+  - 第一版不是完整的 Kadane 狀態轉移：runningProduct／currLen 只保存上一個零之後的整段，沒有保存其他起點。例如 [-1,2] 的正確答案是 1，但原版只看到 -1、-2，回傳 0。直接累乘也可能超出 long long；此題只需要符號與長度。往 DP 想本身沒有錯，可用以目前位置結尾的正／負乘積最長長度描述必要歷史；此版本僅討論，尚未實作。這次卡住支持的是「既有狀態沒有覆蓋所有候選」，不能據此判定腦袋僵化。
+  - 觀察可循序推導：先問乘積數值是否必要，再看 0 是否阻斷答案、負數如何改變符號，最後問奇數段在連續限制下應裁掉哪一端。將熟悉套路當作待驗證的假設，用最小反例檢查它是否漏掉起點；不必要求自己一眼猜出觀察。相關閱讀：[DP 狀態設計精要](../Algorithms/Dynamic_Programming/State_Design/01-Essentials.md)。
+
+---
+
+## 2026-11-30
+
+- 2222. Number of Ways to Select Buildings
+
+**心得**：
+- 2222：gpt-6.1-sol 提示才做出來的，amazing!!! 前面 DP 解這麼久，一直以為是 recursion counting problem；結果用 canonical decomposition 一看，搭配 prefix sum 變超級簡單。
+
+**LLM 點評**：
+model: GPT-6
+- 2222：技巧摘要：Middle-Element Contribution Counting + Prefix/Suffix Counts。經提示固定中間位置後完成，不記為無提示獨立解出。依提供的 prefix／suffix 陣列版本推理正確，本次未編譯或執行。prefix[i] 與 suffix[i] 分別記錄 i 左右與 s[i] 相反的字元數；先讀取 running counts 再納入當前字元，確保不包含自己。每個中間位置的貢獻為 1LL * prefix[i] * suffix[i]，時間 O(n)、額外空間 O(n)，乘法在 long long 中計算。
+  - 關鍵是依唯一中間位置分組：每組合法三元組恰有一個中間位置，保證不漏、不重；固定中間後，任一左側候選都能搭配任一右側候選，因此用乘法原理計數。這可視為 canonical decomposition 的觀點，具體做法是固定中間位置的貢獻計數，並非必須使用分治。
+  - 原先遞迴計數／memoization 仍是有效方向，並非題型判錯；最後修正後的字串狀態版本每個位置最多五種快取狀態，仍為 O(n)。使用者回報超時，但本次未實測定位原因，不能將 map 成本或遞迴深度斷言為唯一原因。可遷移的提問是：每個答案能否指定一個唯一歸屬的位置，固定它後，其餘選擇是否能獨立計數？相關觀點見 [Canonical Anchor Decomposition](../Algorithms/Divide_and_Conquer/08_Canonical_Anchor_Decomposition.md)。O(1) 空間版本尚未實作。
+
+---
+
 ## 2026-11-26
 
 - 767. Reorganize String
