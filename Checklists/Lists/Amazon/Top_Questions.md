@@ -14,38 +14,51 @@
 
 - 🟢 Easy／🟡 Medium／🔴 Hard；🔒 表示題目需要 Premium。
 - 完成勾選只依 [Practice Log](../../Practice_Log.md) 的紀錄；已刷不代表已完成所有變體或能獨立重寫。
-- **已刷：12 / 50**（2026-11-06 快照）。本檔未納入 `scripts/sync_lists.py` 的自動同步範圍；後續更新完成狀態仍須核對 Practice Log。
+- **已刷：27 / 50**（2026-12-07 依日誌核對）。本檔未納入 `scripts/sync_lists.py` 的自動同步範圍；後續更新完成狀態仍須核對 Practice Log。
 
 ## OA 複習建議
 
-**目前 OA 優先順序**：先看 [Amazon Explore 的 Editor’s choice 分類](Explore_Editors_Choice.md)，優先練習 OA 明確標註的 5 題（尚無日誌紀錄的 819、937 先做）；下方 12 題保留為題型補強。
+**目前 OA 優先順序**：先看 [Amazon Explore 的 Editor’s choice 分類](Explore_Editors_Choice.md)，OA 明確標註的 5 題已有完成紀錄，可用於限時複習；下方 12 題亦已完成。
 
-時間有限時，可先按這個順序做 12 題：
+第一批 12 題（已完成，可保留作限時複習）：
 
 **2357 → 1710 → 937 → 767 → 2055 → 2100 → 2222 → 1567 → 973 → 994 → 138 → 146**
+
+### 第二批練習順序（2026-12-07）
+
+**1268 → 1864 → 2104 → 2262 → 472 → 2398**
+
+先完成前三題，再進後三題；此順序依目前練習進度安排，不代表 Amazon 出題頻率排名。
+
+1. [1268. Search Suggestions System](https://leetcode.com/problems/search-suggestions-system/) — 🟡 Medium
+2. [1864. Minimum Number of Swaps to Make the Binary String Alternating](https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-binary-string-alternating/) — 🟡 Medium
+3. [2104. Sum of Subarray Ranges](https://leetcode.com/problems/sum-of-subarray-ranges/) — 🟡 Medium
+4. [2262. Total Appeal of A String](https://leetcode.com/problems/total-appeal-of-a-string/) — 🔴 Hard
+5. [472. Concatenated Words](https://leetcode.com/problems/concatenated-words/) — 🔴 Hard
+6. [2398. Maximum Number of Robots Within Budget](https://leetcode.com/problems/maximum-number-of-robots-within-budget/) — 🔴 Hard
 
 這是依題型覆蓋與難度安排的練習順序，並非 Amazon 出題機率排名。已刷過的題目可直接限時重寫；Hard 題可等基礎題型穩定後再補。
 
 ## 完整清單（LeetCode 回傳順序）
 
-- [x] **2357.** [Make Array Zero by Subtracting Equal Amounts](https://leetcode.com/problems/make-array-zero-by-subtracting-equal-amounts/) — 🟢 Easy
+- [x] **2357.** [Make Array Zero by Subtracting Equal Amounts](https://leetcode.com/problems/make-array-zero-by-subtracting-equal-amounts/) — 🟢 Easy · <sub>✔ 2026-11-25</sub>
 - [x] **138.** [Copy List with Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/) — 🟡 Medium · <sub>✔ 2026-09-21</sub>
-- [x] **767.** [Reorganize String](https://leetcode.com/problems/reorganize-string/) — 🟡 Medium
-- [x] **140.** [Word Break II](https://leetcode.com/problems/word-break-ii/) — 🔴 Hard
-- [ ] **863.** [All Nodes Distance K in Binary Tree](https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/) — 🟡 Medium
+- [x] **767.** [Reorganize String](https://leetcode.com/problems/reorganize-string/) — 🟡 Medium · <sub>✔ 2026-11-25</sub>
+- [x] **140.** [Word Break II](https://leetcode.com/problems/word-break-ii/) — 🔴 Hard · <sub>✔ 2026-11-26</sub>
+- [x] **863.** [All Nodes Distance K in Binary Tree](https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/) — 🟡 Medium · <sub>✔ 2026-12-02</sub>
 - [x] **994.** [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/) — 🟡 Medium · <sub>✔ 2026-09-22</sub>
 - [x] **273.** [Integer to English Words](https://leetcode.com/problems/integer-to-english-words/) — 🔴 Hard · <sub>✔ 2026-11-05</sub>
 - [x] **146.** [LRU Cache](https://leetcode.com/problems/lru-cache/) — 🟡 Medium · <sub>✔ 2026-09-11</sub>
 - [ ] **2398.** [Maximum Number of Robots Within Budget](https://leetcode.com/problems/maximum-number-of-robots-within-budget/) — 🔴 Hard
 - [x] **2221.** [Find Triangular Sum of an Array](https://leetcode.com/problems/find-triangular-sum-of-an-array/) — 🟡 Medium · <sub>✔ 2026-11-05</sub>
-- [x] **2222.** [Number of Ways to Select Buildings](https://leetcode.com/problems/number-of-ways-to-select-buildings/) — 🟡 Medium
-- [x] **1567.** [Maximum Length of Subarray With Positive Product](https://leetcode.com/problems/maximum-length-of-subarray-with-positive-product/) — 🟡 Medium
-- [ ] **2100.** [Find Good Days to Rob the Bank](https://leetcode.com/problems/find-good-days-to-rob-the-bank/) — 🟡 Medium
+- [x] **2222.** [Number of Ways to Select Buildings](https://leetcode.com/problems/number-of-ways-to-select-buildings/) — 🟡 Medium · <sub>✔ 2026-11-30</sub>
+- [x] **1567.** [Maximum Length of Subarray With Positive Product](https://leetcode.com/problems/maximum-length-of-subarray-with-positive-product/) — 🟡 Medium · <sub>✔ 2026-12-01</sub>
+- [x] **2100.** [Find Good Days to Rob the Bank](https://leetcode.com/problems/find-good-days-to-rob-the-bank/) — 🟡 Medium · <sub>✔ 2026-11-10</sub>
 - [ ] **2386.** [Find the K-Sum of an Array](https://leetcode.com/problems/find-the-k-sum-of-an-array/) — 🔴 Hard
 - [ ] **2102.** [Sequentially Ordinal Rank Tracker](https://leetcode.com/problems/sequentially-ordinal-rank-tracker/) — 🔴 Hard
 - [x] **545.** [Boundary of Binary Tree](https://leetcode.com/problems/boundary-of-binary-tree/) — 🟡 Medium 🔒 · <sub>✔ 2026-11-05</sub>
 - [ ] **2262.** [Total Appeal of A String](https://leetcode.com/problems/total-appeal-of-a-string/) — 🔴 Hard
-- [ ] **1710.** [Maximum Units on a Truck](https://leetcode.com/problems/maximum-units-on-a-truck/) — 🟢 Easy
+- [x] **1710.** [Maximum Units on a Truck](https://leetcode.com/problems/maximum-units-on-a-truck/) — 🟢 Easy · <sub>✔ 2026-12-07</sub>
 - [x] **295.** [Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/) — 🔴 Hard · <sub>✔ 2026-09-27</sub>
 - [x] **42.** [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) — 🔴 Hard · <sub>✔ 2026-09-18</sub>
 - [ ] **2340.** [Minimum Adjacent Swaps to Make a Valid Array](https://leetcode.com/problems/minimum-adjacent-swaps-to-make-a-valid-array/) — 🟡 Medium 🔒
@@ -63,21 +76,21 @@
 - [ ] **1864.** [Minimum Number of Swaps to Make the Binary String Alternating](https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-binary-string-alternating/) — 🟡 Medium
 - [ ] **588.** [Design In-Memory File System](https://leetcode.com/problems/design-in-memory-file-system/) — 🔴 Hard 🔒
 - [ ] **2193.** [Minimum Number of Moves to Make Palindrome](https://leetcode.com/problems/minimum-number-of-moves-to-make-palindrome/) — 🔴 Hard
-- [ ] **937.** [Reorder Data in Log Files](https://leetcode.com/problems/reorder-data-in-log-files/) — 🟡 Medium
+- [x] **937.** [Reorder Data in Log Files](https://leetcode.com/problems/reorder-data-in-log-files/) — 🟡 Medium · <sub>✔ 2026-11-08</sub>
 - [x] **207.** [Course Schedule](https://leetcode.com/problems/course-schedule/) — 🟡 Medium · <sub>✔ 2026-09-14</sub>
 - [ ] **719.** [Find K-th Smallest Pair Distance](https://leetcode.com/problems/find-k-th-smallest-pair-distance/) — 🔴 Hard
 - [ ] **1152.** [Analyze User Website Visit Pattern](https://leetcode.com/problems/analyze-user-website-visit-pattern/) — 🟡 Medium 🔒
 - [ ] **828.** [Count Unique Characters of All Substrings of a Given String](https://leetcode.com/problems/count-unique-characters-of-all-substrings-of-a-given-string/) — 🔴 Hard
 - [ ] **472.** [Concatenated Words](https://leetcode.com/problems/concatenated-words/) — 🔴 Hard
-- [ ] **348.** [Design Tic-Tac-Toe](https://leetcode.com/problems/design-tic-tac-toe/) — 🟡 Medium 🔒
+- [x] **348.** [Design Tic-Tac-Toe](https://leetcode.com/problems/design-tic-tac-toe/) — 🟡 Medium 🔒 · <sub>✔ 2026-11-09</sub>
 - [ ] **2268.** [Minimum Number of Keypresses](https://leetcode.com/problems/minimum-number-of-keypresses/) — 🟡 Medium 🔒
 - [ ] **1628.** [Design an Expression Tree With Evaluate Function](https://leetcode.com/problems/design-an-expression-tree-with-evaluate-function/) — 🟡 Medium 🔒
-- [ ] **239.** [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/) — 🔴 Hard
-- [ ] **1268.** [Search Suggestions System](https://leetcode.com/problems/search-suggestions-system/) — 🟡 Medium
+- [x] **239.** [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/) — 🔴 Hard · <sub>✔ 2026-11-06</sub>
+- [x] **1268.** [Search Suggestions System](https://leetcode.com/problems/search-suggestions-system/) — 🟡 Medium · <sub>✔ 2026-12-07</sub>
 - [x] **973.** [K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/) — 🟡 Medium · <sub>✔ 2026-10-15</sub>
-- [ ] **2055.** [Plates Between Candles](https://leetcode.com/problems/plates-between-candles/) — 🟡 Medium
-- [ ] **253.** [Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/) — 🟡 Medium 🔒
-- [ ] **127.** [Word Ladder](https://leetcode.com/problems/word-ladder/) — 🔴 Hard
+- [x] **2055.** [Plates Between Candles](https://leetcode.com/problems/plates-between-candles/) — 🟡 Medium · <sub>✔ 2026-12-07</sub>
+- [x] **253.** [Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/) — 🟡 Medium 🔒 · <sub>✔ 2026-11-06</sub>
+- [x] **127.** [Word Ladder](https://leetcode.com/problems/word-ladder/) — 🔴 Hard · <sub>✔ 2026-11-06</sub>
 
 ## LeetCode Discuss：實際問法與面經
 
