@@ -2,6 +2,47 @@
 
 ---
 
+## 2026-12-07
+
+- 1710. Maximum Units on a Truck
+- 2055. Plates Between Candles
+- 1268. Search Suggestions System
+
+**心得**：
+- 1710：回報先前安排的 12 題皆已通過，本次補登既有完成紀錄；實際解題日期未指定，並非回報今天重做。
+- 2055：回報先前安排的 12 題皆已通過，本次補登既有完成紀錄；實際解題日期未指定，並非回報今天重做。
+
+- 1268：先用暴力法 hashmap 解，還真的 work，hashmap 還真的 work！這題應該是要考 Trie 吧？！不過在解答上看到，第一個解法是 Binary Search。
+  - 後續完成 Binary Search 版本，Binary Search 還真的寫得出來！先排序，每個搜尋前綴手寫 lower bound，再從找到的位置取最多三個前綴相符的商品。
+
+**LLM 點評**：
+model: GPT-6
+- 1268：技巧摘要：Sorting + Hash Map Prefix Indexing。依提供程式推理正確，使用者回報此版本可行；本次未編譯或執行。先依字典序排序 products，再依遞增 index 建立每個 prefix 的索引清單，因此清單本身已按字典序排列，查詢取前三筆即符合需求。這是預先建立前綴索引，不是每次查詢重新掃描全部商品；hashmap 能做，不必限定使用 Trie。後續已完成排序＋手寫 lower bound 版本，詳見下方；Trie 仍未實作。
+  - 令 m 為商品數、L 為最長商品長度、q 為搜尋字串長度。採平均 hash 分析，排序含字串比較的上界 O(mL log m)；每件商品依次建立並雜湊長度 1..len 的 substr，成本 O(sum(len²))，可上界為 O(mL²)。查詢也對長度 1..q 的前綴建立 substr 並雜湊，成本 O(q²)，另有最多三個建議字串的複製成本 O(qL)。總時間上界 O(mL log m + mL² + q² + qL)，不能漏掉排序，也不能把查詢當成 O(q)。
+  - 額外空間上界 O(mL²+q²+qL)，包含 prefix key 的字元、索引清單、查詢不存在時 operator[] 插入的空項目與輸出。若只看建表、不含查詢新 key 與輸出，O(mL²) 是合理上界。string key 的 hash 與 substr 不是固定 O(1)；當 n 已代表其他長度時，需先明確定義變數。
+  - 最小優化是每個 prefix 只保留前三個 index，因排序後較晚加入的商品不可能擠進前三；查詢改用 find 可避免為不存在的 prefix 建立空項目。這能減少索引清單的儲存，但不會消除字串 prefix key 的建構／hash 成本。此優化尚未實作。既有 [Trie 節點預處理與建議快取](../Data_Structures/Trie/02_Trie_Design_Patterns_and_Usage.md) 可作後續對照；核心是先確認可行版本的狀態與成本，再決定是否需要替換資料結構。
+
+  - 後續版本技巧摘要：Sorting + Lower Bound Binary Search + Prefix Matching。經「排序後相同前綴的商品聚在一起、定位第一個候選」的方向提示後自行提供實作，依程式推理正確；本次未編譯或執行，未收到此版本 LeetCode 通過的明確回報。半開區間 [lo,hi) 初始為 [0,m)，維持 [0,lo) 的字串皆小於 target、[hi,m) 皆大於等於 target；products[mid]<target 時排除 mid，否則保留 mid 並令 hi=mid。結束 lo==hi，是第一個 >=target 的位置，也可能等於 m；後續先檢查 lo<m 才讀取商品，因此無候選時安全回傳空清單。匹配某 prefix 的商品形成連續字典序區間，從 lower bound 開始取最多三個且遇不匹配即停，符合題目需求。
+  - 沿用 m、L、q 的定義：排序上界 O(mL log m)；全部 searchWord.substr 的建立成本 O(q²)；q 次 binary search 各做 O(log(m+1)) 次字串比較，每次上界 O(L)，再加每輪至多三個前綴檢查及答案複製 O(qL)。總時間可寫為 O(mL log m + q² + qL log(m+1))，不需將 O(q²) 與 O(L log m) 再相乘；排序也是 m 個商品的比較，不是 mL 個元素。sort 常見實作的堆疊為 O(log m)，另需考慮搜尋前綴及 substr 的暫存 O(q+L)，因此輔助空間可上界為 O(log m+q+L)，輸出 O(qL) 另計。search 回傳的臨時 vector 已是 rvalue，push_back(search(...)) 即可，不必額外 std::move；此清理尚未套用。
+
+---
+
+## 2026-12-02
+
+- 863. All Nodes Distance K in Binary Tree
+
+**心得**：
+- 863：又是方向對之後就秒殺……哎！跟 gary 說的一樣，如果卡很久不做一版，就直接死。其實問題是，一開始可能方向就沒中，其實不是為了做最佳解。會不會心法其實是……暴力法直接下去，慢慢優化？最後完成先走訪記錄 parent，再從 target 做 BFS 的版本。
+  - Takeaway：我想通了，重點在於我以為是暴力法，但客觀分析時間、空間後，其實是可行的。所以要冷靜分析成本，再決定要不要跳下去實作。
+
+**LLM 點評**：
+model: GPT-6
+- 863：技巧摘要：Parent Mapping + BFS + Visited Set。經討論提示確認原先 graph 方向後完成，非無提示獨立解出；依提供程式推理，在 target 屬於輸入樹、全新物件呼叫一次的題目前提下正確，本次未編譯或執行。parent 補上往上的鄰居，left／right 沿用原樹指標；BFS 每層開始時，queue 中節點皆與 target 距離 distance。入隊即標記 visited，確保不沿 parent 與 child 往返重複入隊。距離等於 k 時收集但不展開，因此處理完該層後 queue 自然清空；k==0 與距離超出樹的情況也可正確處理。平均 hash 分析下時間 O(n)、額外空間 O(n)，包含 parent、visited、queue 與遞迴堆疊，不只有 parent links。contains 需要 C++20；parent 為成員，若同一物件需反覆使用，可在入口 clear，避免舊樹記錄累積。
+  - 最初「轉成 graph」的方向本來可行，也不是暴力法；只有 root 深度的公式缺少分支／路徑資訊，無法區分同深度但與 target 距離不同的節點。額外資料結構的作用是補足題目要求的移動方向，不能用是否配置資料結構判斷解法優劣。
+  - 可採用的流程是：先定義能涵蓋所有候選的直接解法，用小例子驗證正確性，再估計成本；成本可接受就實作，超標再針對瓶頸優化。先做可驗證版本，不等於不檢查方向就盲寫，也不要求每題都先寫完暴力碼。這次 graph 基準解已是合理的 O(n) 做法，無須為了省 parent map 而先改走缺少資訊的深度公式。
+
+---
+
 ## 2026-12-01
 
 - 1567. Maximum Length of Subarray With Positive Product

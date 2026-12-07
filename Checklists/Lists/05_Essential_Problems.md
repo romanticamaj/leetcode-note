@@ -474,3 +474,7 @@ Problems that require integrating multiple advanced techniques. These are excell
 - LeetCode 2222. Number of Ways to Select Buildings
   - Middle-Element Contribution Counting + Prefix/Suffix Counts
   - **觀察問題**：每組答案能否依唯一的中間位置分組？固定中間後，左右選擇是否獨立，能否用兩側候選數相乘計算貢獻？
+- LeetCode 863. All Nodes Distance K in Binary Tree
+  - Parent Mapping + BFS + Visited Set
+  - **觀察問題**：從 target 出發需要哪些移動方向？left／right 指標缺少哪個方向？只記錄 root 深度，能否區分同深度但不同分支的節點距離？
+  - **建模提醒**：樹本身就是 graph；補上 parent 即可沿相鄰節點做 BFS，無須重建完整 adjacency list。額外資料結構不等於 brute force；先驗證直接解法的正確性與成本，再決定是否優化。
