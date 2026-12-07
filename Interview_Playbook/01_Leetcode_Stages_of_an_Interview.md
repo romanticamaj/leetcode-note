@@ -1,5 +1,7 @@
 # Leetcode: Stages of an Algorithmic Interview
 
+本篇為既有的 LeetCode 面試流程整理筆記，含個人補充；聚焦面試七階段與溝通節奏。個人解題方法統一見 [02：解題流程與思路](02_Problem_Solving_Strategies.md)。
+
 Most algorithmic interview rounds are between 45 - 60 minutes. The interviews can be broken down into stages, and at each stage, there are multiple things you should do to maximize your chances of success. Let's break it down.
 
 ## 1. Introductions
@@ -33,6 +35,7 @@ Try to figure out what data structure or algorithm is applicable. Break the prob
 - The best way to train this skill is to **practice LeetCode problems.**
 - By thinking out loud, you also open the door for the interviewer to **give you hints** and point you in the right direction.
 - Once you have decided on what data structures/algorithms to use, you now need to construct your actual algorithm. Before coding, you should think of the rough steps of the algorithm, explain them to the interviewer, and make sure they understand and agree that it is a reasonable approach. Usually, if you are on the wrong path, they will subtly hint at it.
+- **Evaluate the direct approach before rejecting it as brute force.** Verify correctness, add up its time and auxiliary space costs, and compare them with the input size and stated constraints. Two linear traversals are still `O(n)`; using a map or queue does not make an approach inefficient. If the costs fit, propose implementing and testing it instead of waiting for a more elegant solution. See [the implementation decision checklist](03_Pre_Solve_Interview_Checklist.md#用成本決定是否開始實作).
 - It is extremely important that you are **receptive to what the interviewer says** at this stage. Remember: they know the optimal solution. If they are giving you a hint, it is because they want you to succeed. Don't be stubborn and be ready to explore the ideas they give you.
 
 ## 4. Implementation
@@ -45,7 +48,7 @@ Once you have come up with an algorithm and gotten the interviewer on board, it 
 - **Avoid duplicated code.** For example, if you are doing a DFS on a matrix, loop over a `directions` array `[(0, 1), (1, 0), (0, -1), (-1, 0)]` instead of writing the same logic 4 times for each direction. If you find yourself writing similar code in multiple places, consider creating a function or simplifying it with a loop.
 - **Don't be scared of using helper functions.** They make your code more modular, which is very important in real software engineering. It might also make potential follow-ups easier.
 - Don't panic if you get stuck or realize that your original plan might not work. **Communicate your concerns** with your interviewer. It makes their life a lot harder if you are struggling in silence.
-- One strategy is to first **implement a brute force solution** while acknowledging that it is a suboptimal solution. Once it is completed, analyze each part of the algorithm, figure out what steps are "slow", and try to think about how it can be sped up. Engage your interviewer and include them in the discussion - they want to help.
+- One strategy is to first **describe a correct baseline solution (Brute Force / Intuitive)**, then assess its costs. An intuitive approach need not enumerate all candidates and may already be efficient; the two terms are not synonyms. The baseline may already fit the constraints, even if it is brute force. Implement it when appropriate; if its costs exceed the limits, identify the bottleneck and discuss improvements before committing to a full implementation. Engage your interviewer in that decision.
 
 ## 5. Testing & Debugging
 

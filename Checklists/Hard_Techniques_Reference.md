@@ -74,7 +74,7 @@ Hard 題必備技巧清單，包含難度等級、核心概念、以及從簡單
 - **Level**: ⭐⭐ Advanced
 - **Use Case**: Prefix sums with updates, frequency counts, range queries, counting inversions
 - **Core Concept**: Tree structure using bit manipulation (i & -i) for O(log n) update and query
-- **詳細文檔**: [Binary Indexed Tree 完整指南](../Data_Structures/Advanced/Binary_Indexed_Tree/)
+- **詳細文檔**: [Binary Indexed Tree 完整指南](../Data_Structures/Advanced/Binary_Indexed_Tree)
 - **Learning Path**:
   - 📘 Easy: LC 303 (Range Sum Query - Immutable) - 理解 prefix sum
   - 📙 Medium: LC 307 (Range Sum Query - Mutable) - BIT 入門題 ⭐ 必做
@@ -261,5 +261,5 @@ Hard 題必備技巧清單，包含難度等級、核心概念、以及從簡單
 ## 🔗 相關資源
 
 - **學習策略**: [Hard_Problem_Learning_Strategy.md](Hard_Problem_Learning_Strategy.md)
-- **問題追蹤**: [Problem_Review_Checklist.md](../Problem_Review_Checklist.md)
-- **通用技巧**: [Algorithm_Techniques_Checklist.md](../Algorithm_Techniques_Checklist.md)
+- **問題追蹤**: [Problem_Review_Checklist.md](Lists/09_Problem_Review.md)
+- **通用技巧**: [Algorithm_Techniques_Checklist.md](Algorithm_Techniques_Checklist.md)

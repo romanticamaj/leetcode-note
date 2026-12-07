@@ -127,7 +127,7 @@
 
 - ✅ 標記為「需要複習」的題目
 - 📌 **標記原因**: 記錄為什麼需要複習（技巧陌生、實作細節、思路盲點等）
-- 🔗 **前置題型**: 如果技巧完全陌生，先去練習的 simpler 題目（參考 [Hard_Techniques_Reference.md](../../Interview_Playbook/Hard_Techniques_Reference.md)）
+- 🔗 **前置題型**: 如果技巧完全陌生，先去練習的 simpler 題目（參考 [Hard_Techniques_Reference.md](../Hard_Techniques_Reference.md)）
 - 📅 **複習計畫**: 二刷/三刷時間規劃
 
 ---
@@ -508,5 +508,5 @@
 - [ ] LeetCode 128. Longest Consecutive Sequence（錨點版，重寫一次）
   - 📌 標記原因: 第一次是看 tag 才做出 hashmap + DFS 連通分量，答案對但常數極大（兩個 hash 容器、遞迴深度等於序列長度、`operator[]` 誤插入）。正解只有 8 行、**不需要 `visited`**：`if (s.count(x-1)) continue;` —— 只從「沒有前驅的元素」出發，每個值一生只被自己那段的起點走過一次
   - 🏷️ 技巧分類: Canonical Anchor（結構決定的起點）/ 用結構保證取代檢查
-  - 🔗 前置閱讀: `Algorithms/Divide_and_Conquer/08_Canonical_Anchor_Decomposition.md`、`Interview_Playbook/Problem_Solving_Strategies.md` BUD Optimization
+  - 🔗 前置閱讀: `Algorithms/Divide_and_Conquer/08_Canonical_Anchor_Decomposition.md`、`Interview_Playbook/02_Problem_Solving_Strategies.md` BUD Optimization
   - 📅 下次練習: 之後安排（重點不是背那一行，是自己走完「直覺雜湊版是 O(n²) → 哪些工作重複了 → 只讓起點走」這條鏈）

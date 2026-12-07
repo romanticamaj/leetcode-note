@@ -117,8 +117,8 @@ flowchart TD
 ## 🔗 相關資源
 
 - **技巧清單**: [Hard_Techniques_Reference.md](Hard_Techniques_Reference.md)
-- **問題追蹤**: [09_Problem_Review.md](../Checklists/Lists/09_Problem_Review.md) · [Practice_Log.md](../Checklists/Practice_Log.md)
-- **通用策略**: [Problem_Solving_Strategies.md](Problem_Solving_Strategies.md)
+- **問題追蹤**: [09_Problem_Review.md](Lists/09_Problem_Review.md) · [Practice_Log.md](Practice_Log.md)
+- **通用策略**: [02_Problem_Solving_Strategies.md](../Interview_Playbook/02_Problem_Solving_Strategies.md)
 
 ---
 

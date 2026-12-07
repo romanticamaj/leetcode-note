@@ -54,9 +54,9 @@
 | 你目前的狀況 | 從這裡開始 | 接下來怎麼做 |
 |---|---|---|
 | 正在學習 DSA Pattern | [Two Pointers 核心模式](Algorithms/Two_Pointers/01-Two_Pointers_Core_Patterns_and_Templates.md)＋[Grind 75](Checklists/Lists/02_Grind_75.md) | 按自己的速度練習，先理解每題的模式，再考慮計時。 |
-| 會寫程式，但常常沒有思路 | [解題流程與假設檢查](Interview_Playbook/Problem_Solving_Process_and_Assumption_Checklist.md)＋[優化指北星](Interview_Playbook/Problem_Solving_Strategies.md) | 先說清楚正確的暴力解，再指出要省掉哪些工作。 |
+| 會寫程式，但常常沒有思路 | [02：解題流程與思路](Interview_Playbook/02_Problem_Solving_Strategies.md) | 定義答案、驗證直接解法，再分析成本決定是否需要優化。 |
 | 學過演算法，想把概念串起來 | [State → Transition → Traversal](Meta_Frameworks/Problem_Classification_Framework/03-State_Transition_Traversal.md) | 用[統一狀態框架](Meta_Frameworks/State_Transition_Algorithm_Atlas.md)比較熟悉的技法。 |
-| 正在準備技術面試 | [解題前 Checklist](Interview_Playbook/Pre_Solve_Interview_Checklist.md)＋[四大清單母集合](Checklists/Lists/00_Master_Union.md) | 從四份清單共同收錄的題目起步，再練習 [follow-up](Checklists/Lists/08_Followup_Problems.md)。 |
+| 正在準備技術面試 | [01：面試階段](Interview_Playbook/01_Leetcode_Stages_of_an_Interview.md)＋[四大清單母集合](Checklists/Lists/00_Master_Union.md) | 從四份清單共同收錄的題目起步，再練習 [follow-up](Checklists/Lists/08_Followup_Problems.md)。 |
 
 **第一次閱讀可以這樣做：** 打開 [Binary Search 標準模板](Algorithms/Binary_Search/00-Binary_Search_Standard_Template.md)，從[題庫](Checklists/Lists/)挑一道對應題目，先說明單調 predicate、區間不變量與終止條件，再開始實作。
 
@@ -81,9 +81,9 @@
 
 | 框架 | 幫你回答的問題 |
 |---|---|
-| [先定義答案，再開始寫程式](Interview_Playbook/Problem_Solving_Process_and_Assumption_Checklist.md) | 能不能把題目展開成明確、可驗證的一行 `ANSWER`？ |
+| [解題流程：ANSWER 與假設檢查](Interview_Playbook/02_Problem_Solving_Strategies.md#1-釐清問題再選擇解法) | 能不能把題目展開成明確、可驗證的一行 `ANSWER`？ |
 | [暴力法設計心法](Algorithms/Brute_Force/README.md) | 如何選對枚舉單位、建立不漏解的基準，再從具體工作推導優化？ |
-| [Brute Force → BUD ↔ BCR](Interview_Playbook/Problem_Solving_Strategies.md) | 瓶頸、不必要與重複工作在哪？合理的時間目標有什麼依據？ |
+| [優化判斷：BUD ↔ BCR](Interview_Playbook/02_Problem_Solving_Strategies.md#6-需要優化時bud-與-bcr) | 瓶頸、不必要與重複工作在哪？合理的時間目標有什麼依據？ |
 | [Problem Transformation](Meta_Frameworks/Problem_Transformation.md) | 如何把故事轉成實體、關係、限制與計算模型？ |
 | [Quick Decision Map](Meta_Frameworks/Problem_Classification_Framework/02-Quick_Decision_Map.md) | 輸出目標、資料結構、限制與輸入規模，如何縮小技法選擇？ |
 | [State → Transition → Traversal](Meta_Frameworks/Problem_Classification_Framework/03-State_Transition_Traversal.md) | 要記住什麼、如何改變、哪些結果必須先算？ |
@@ -141,7 +141,7 @@ HTML 版支援搜尋、分類篩選與展開閱讀。下載後可直接用瀏覽
 
 > 清單中的勾選、完成日期與進度總數，是**維護者的練習狀態**，不是讀者的先修要求。`✅` 表示也收錄於個人精選集，`🔒` 表示 Premium 題目。你可以用自己的副本記錄學習進度。
 
-**Hard 題卡住時：** 用 [Hard 題學習策略](Interview_Playbook/Hard_Problem_Learning_Strategy.md)與[技巧參考表](Interview_Playbook/Hard_Techniques_Reference.md)，分辨是缺少一個 insight，還是尚未學過該技巧；需要時先回到較簡單的前置題型。
+**Hard 題卡住時：** 用 [Hard 題學習策略](Checklists/Hard_Problem_Learning_Strategy.md)與[技巧參考表](Checklists/Hard_Techniques_Reference.md)，分辨是缺少一個 insight，還是尚未學過該技巧；需要時先回到較簡單的前置題型。
 
 ## 演算法之外的延伸
 

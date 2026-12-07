@@ -8,7 +8,7 @@
 
 先寫正確的一步模擬，再問：**狀態是否會重複？同一狀態會不會產生相同的下一步？**
 
-這是 [BUD Optimization](../../Interview_Playbook/Problem_Solving_Strategies.md#bud-optimization) 的 D（Duplicated work）：重複的不一定是某個計算式，也可能是整段狀態序列。
+這是 [BUD Optimization](../../Interview_Playbook/02_Problem_Solving_Strategies.md#bud-optimization) 的 D（Duplicated work）：重複的不一定是某個計算式，也可能是整段狀態序列。
 
 ```text
 一般逐步模擬：做 N 次相同規則的轉移

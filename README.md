@@ -54,9 +54,9 @@ You’ll get the most from this collection if you can already write basic progra
 | Your starting point | Start here | What to do next |
 |---|---|---|
 | Learning DSA patterns | [Two Pointers](Algorithms/Two_Pointers/01-Two_Pointers_Core_Patterns_and_Templates.md) + [Grind 75](Checklists/Lists/02_Grind_75.md) | Work at your own pace; use each problem to understand a pattern before timing yourself. |
-| Can code, but struggle to find an approach | [Problem-solving workflow](Interview_Playbook/Problem_Solving_Process_and_Assumption_Checklist.md) + [optimization strategy](Interview_Playbook/Problem_Solving_Strategies.md) | Describe a correct brute force, then identify the work to eliminate. |
+| Can code, but struggle to find an approach | [02: Problem-solving workflow](Interview_Playbook/02_Problem_Solving_Strategies.md) | Define the answer, validate a direct approach, and assess its costs before deciding whether to optimize. |
 | Know individual algorithms, want the connections | [State → Transition → Traversal](Meta_Frameworks/Problem_Classification_Framework/03-State_Transition_Traversal.md) | Compare familiar techniques in the [Algorithm Atlas](Meta_Frameworks/State_Transition_Algorithm_Atlas.md). |
-| Preparing for coding interviews | [Pre-solve checklist](Interview_Playbook/Pre_Solve_Interview_Checklist.md) + [Master Union](Checklists/Lists/00_Master_Union.md) | Start with the problems shared by all four lists, then practice [follow-ups](Checklists/Lists/08_Followup_Problems.md). |
+| Preparing for coding interviews | [01: Interview stages](Interview_Playbook/01_Leetcode_Stages_of_an_Interview.md) + [Master Union](Checklists/Lists/00_Master_Union.md) | Start with the problems shared by all four lists, then practice [follow-ups](Checklists/Lists/08_Followup_Problems.md). |
 
 **A first session:** Read the [Binary Search template](Algorithms/Binary_Search/00-Binary_Search_Standard_Template.md), find a matching problem in the [practice lists](Checklists/Lists/), and explain the monotone predicate, interval invariant, and termination condition before coding.
 
@@ -81,9 +81,9 @@ These are the conceptual backbone of the repository. Read them alongside practic
 
 | Framework | The question it helps answer |
 |---|---|
-| [Define the answer before coding](Interview_Playbook/Problem_Solving_Process_and_Assumption_Checklist.md) | Can I turn the statement into an explicit, testable `ANSWER`? |
+| [Problem-solving workflow: ANSWER and assumptions](Interview_Playbook/02_Problem_Solving_Strategies.md#1-釐清問題再選擇解法) | Can I turn the statement into an explicit, testable `ANSWER`? |
 | [Brute Force Design](Algorithms/Brute_Force/README.md) | How do I choose what to enumerate, establish a complete baseline, and derive optimizations from its work? |
-| [Brute Force → BUD ↔ BCR](Interview_Playbook/Problem_Solving_Strategies.md) | Where are the bottlenecks, unnecessary work, and duplicated work? What runtime target can I justify? |
+| [Optimization: BUD ↔ BCR](Interview_Playbook/02_Problem_Solving_Strategies.md#6-需要優化時bud-與-bcr) | Where are the bottlenecks, unnecessary work, and duplicated work? What runtime target can I justify? |
 | [Problem Transformation](Meta_Frameworks/Problem_Transformation.md) | How do I translate a story into entities, relationships, constraints, and a computational model? |
 | [Quick Decision Map](Meta_Frameworks/Problem_Classification_Framework/02-Quick_Decision_Map.md) | How do output goals, input structure, constraints, and input size narrow my options? |
 | [State → Transition → Traversal](Meta_Frameworks/Problem_Classification_Framework/03-State_Transition_Traversal.md) | What must I remember, how can it change, and what must be processed first? |
@@ -141,7 +141,7 @@ Use a list to choose problems, then return to the pattern library to explain wha
 
 > List checkboxes, completion dates, and progress totals reflect **the maintainer’s practice**, not prerequisites for readers. `✅` means a problem also appears in the personal collection; `🔒` marks Premium problems. Use your own copy to track your progress.
 
-**When a Hard problem stalls:** Use the [Hard-problem learning strategy](Interview_Playbook/Hard_Problem_Learning_Strategy.md) and [technique reference](Interview_Playbook/Hard_Techniques_Reference.md) to distinguish a missing insight from an unfamiliar technique, then return to simpler prerequisites when needed.
+**When a Hard problem stalls:** Use the [Hard-problem learning strategy](Checklists/Hard_Problem_Learning_Strategy.md) and [technique reference](Checklists/Hard_Techniques_Reference.md) to distinguish a missing insight from an unfamiliar technique, then return to simpler prerequisites when needed.
 
 ## Beyond the algorithm
 

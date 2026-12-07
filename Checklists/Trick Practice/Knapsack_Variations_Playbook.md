@@ -129,4 +129,4 @@ Hard 題通常將背包作為子問題，或加上特殊的狀態定義。
 
 - **DP 狀態設計**: [`Algorithms/Dynamic_Programming/State_Design/01-Essentials.md`](../../Algorithms/Dynamic_Programming/State_Design/01-Essentials.md)
 - **DP 框架**: [`Algorithms/Dynamic_Programming/Fundamentals/02-Problem_Solving_Framework.md`](../../Algorithms/Dynamic_Programming/Fundamentals/02-Problem_Solving_Framework.md)
-- **Hard 題技巧參考**: [`Interview_Playbook/Hard_Techniques_Reference.md`](../../Interview_Playbook/Hard_Techniques_Reference.md)
+- **Hard 題技巧參考**: [`Checklists/Hard_Techniques_Reference.md`](../Hard_Techniques_Reference.md)

@@ -215,4 +215,4 @@ Problems are organized by interview frequency, from most common to advanced chal
 
 - [Divide and Conquer Hard Problems](../Trick%20Practice/Divide_and_Conquer_Hard_Problem_Playbook.md)
 - [Essential Problems](05_Essential_Problems.md)
-- [Hard Techniques Reference](../../Interview_Playbook/Hard_Techniques_Reference.md)
+- [Hard Techniques Reference](../Hard_Techniques_Reference.md)
