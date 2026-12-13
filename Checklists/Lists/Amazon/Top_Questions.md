@@ -65,7 +65,7 @@
 - [ ] **1603.** [Design Parking System](https://leetcode.com/problems/design-parking-system/) — 🟢 Easy
 - [x] **49.** [Group Anagrams](https://leetcode.com/problems/group-anagrams/) — 🟡 Medium · <sub>✔ 2026-09-18</sub>
 - [ ] **2214.** [Minimum Health to Beat Game](https://leetcode.com/problems/minimum-health-to-beat-game/) — 🟡 Medium 🔒
-- [ ] **2104.** [Sum of Subarray Ranges](https://leetcode.com/problems/sum-of-subarray-ranges/) — 🟡 Medium
+- [x] **2104.** [Sum of Subarray Ranges](https://leetcode.com/problems/sum-of-subarray-ranges/) — 🟡 Medium
 - [ ] **2272.** [Substring With Largest Variance](https://leetcode.com/problems/substring-with-largest-variance/) — 🔴 Hard
 - [ ] **2355.** [Maximum Number of Books You Can Take](https://leetcode.com/problems/maximum-number-of-books-you-can-take/) — 🔴 Hard 🔒
 - [ ] **1291.** [Sequential Digits](https://leetcode.com/problems/sequential-digits/) — 🟡 Medium
@@ -73,7 +73,7 @@
 - [ ] **818.** [Race Car](https://leetcode.com/problems/race-car/) — 🔴 Hard
 - [x] **200.** [Number of Islands](https://leetcode.com/problems/number-of-islands/) — 🟡 Medium · <sub>✔ 2026-09-14</sub>
 - [ ] **1597.** [Build Binary Expression Tree From Infix Expression](https://leetcode.com/problems/build-binary-expression-tree-from-infix-expression/) — 🔴 Hard 🔒
-- [ ] **1864.** [Minimum Number of Swaps to Make the Binary String Alternating](https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-binary-string-alternating/) — 🟡 Medium
+- [x] **1864.** [Minimum Number of Swaps to Make the Binary String Alternating](https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-binary-string-alternating/) — 🟡 Medium
 - [ ] **588.** [Design In-Memory File System](https://leetcode.com/problems/design-in-memory-file-system/) — 🔴 Hard 🔒
 - [ ] **2193.** [Minimum Number of Moves to Make Palindrome](https://leetcode.com/problems/minimum-number-of-moves-to-make-palindrome/) — 🔴 Hard
 - [x] **937.** [Reorder Data in Log Files](https://leetcode.com/problems/reorder-data-in-log-files/) — 🟡 Medium · <sub>✔ 2026-11-08</sub>
