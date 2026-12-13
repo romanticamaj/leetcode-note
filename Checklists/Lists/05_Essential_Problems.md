@@ -270,6 +270,9 @@ A curated list of must-do problems that build core competencies. Completing thes
 
 - LeetCode 32. Longest Valid Parentheses
 - LeetCode 402. Remove K Digits
+- LeetCode 2104. Sum of Subarray Ranges
+  - Monotonic Stack + Contribution Counting
+  - 用 index 保存左右阻擋邊界，將每個元素的極值貢獻拆成左端點與右端點的選擇數；相等值須有一致的歸屬規則。
 
 ## Trie
 

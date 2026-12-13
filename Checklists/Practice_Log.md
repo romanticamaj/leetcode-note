@@ -2,6 +2,38 @@
 
 ---
 
+## 2026-12-13
+
+- 2104. Sum of Subarray Ranges
+
+**心得**：
+- 2104：其實第一版應該要寫出這個……可以直接拿前面算過的繼續延伸 max、min，這樣就可以達到 O(n²)，算是第一階的 BUD Optimization。補上固定左端點、延伸右端點並持續維護極值的版本。
+
+**LLM 點評**：
+model: GPT-6
+- 2104：技巧摘要：Subarray Enumeration + Incremental Min/Max Maintenance。這次提供的是 O(n²) 基準解，與 12/12 的 Monotonic Stack 版本分開記錄；依提供程式推理正確，本次未編譯或執行，未收到此版本 LeetCode 通過的明確回報。
+  - 這是 BUD 中 Duplicate Work 的直接優化：固定 i，處理完 j 時，rangeMax／rangeMin 恰為 nums[i..j] 的極值；下一輪只新增 nums[j+1]，各做一次比較即可更新，不必重新掃描整段。因此仍枚舉全部 n(n+1)/2 個子陣列，但每個子陣列的新增計算降為 O(1)，總時間 O(n²)、輔助空間 O(1)。每次換 i 時重新初始化極值，避免不同左端點的狀態混用。
+  - 可複用的提問是「相鄰候選只多一個元素，前一輪的結果能否用常數時間更新？」這是從 O(n³) 到 O(n²) 的自然基準優化；先消除重複掃描，再視成本決定是否需要貢獻計數，不必一開始就跳到最優解。
+
+---
+
+## 2026-12-12
+
+- 2104. Sum of Subarray Ranges
+
+**心得**：
+- 2104：大方向對了，修了一堆小地方，一直逼問 gpt-6.1-sol。關鍵就是 monotonic stack 的設計，又是 index 處理，這種 mid-hard 題目太常見了。
+  - 最難的是計數那裡，算左右的量：左端點選擇範圍是 `(left, mid]`，排除 left、包含 mid，所以數量是 `mid - left`；右端點選擇範圍是 `[mid, right)`，排除 right、包含 mid，所以數量是 `right - mid`。
+
+**LLM 點評**：
+model: GPT-6
+- 2104：技巧摘要：Monotonic Stack + Contribution Counting。由 O(n³) 暴力版出發，參考提示並經逐步引導與除錯後完成兩次掃描的版本，非無提示獨立解出；本次依程式推理，未編譯或執行，未收到 LeetCode 通過的明確回報。
+  - 可複用的核心是把「逐一求每個子陣列的極值」轉成「每個元素負責多少個子陣列」。stack 存 index；pop 時右界已確定，pop 後的頂端提供左界，貢獻為 `1LL * nums[mid] * (mid - left) * (right - mid)`。左右選擇皆包含 mid，因為它們分別選起點與終點，不是在分割元素，沒有重複計數。
+  - 最大值使用 non-increasing stack，遇嚴格更大值才 pop；最小值使用 non-decreasing stack，遇嚴格更小值才 pop。相等值保留，使跨越多個相等極值的子陣列歸給其中最左者，避免重複。每個 index 各入棧、出棧一次，總時間 O(n)、輔助空間 O(n)；乘法從 `1LL` 開始可避免 int 中間結果溢位。
+  - 結尾用 INT_MAX／INT_MIN 清棧，前提是輸入值嚴格位於這兩個 sentinel 之間；若要支援整個 int 範圍，可改成 `right == n` 時強制 pop，避免與合法值相等而無法清棧。已加入 Essential 的 Monotonic Stack 區塊，作為極值貢獻計數的代表題。
+
+---
+
 ## 2026-12-08
 
 - 1864. Minimum Number of Swaps to Make the Binary String Alternating
