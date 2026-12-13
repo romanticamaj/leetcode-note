@@ -34,6 +34,8 @@
 
 ---
 
+右界確定後若還需要左界或貢獻計數，接著看 [Invariant 設計與邊界結算](03-Stack_Internal_Search.md)。
+
 ## 核心概念：違規檢測 → 關係記錄
 
 ### 搜尋空間轉換流程
@@ -183,11 +185,11 @@ s.push(i);  // 維持單調遞減 invariant
 #### Strict vs Non-strict 單調性
 
 ```cpp
-// Monotonic Decreasing (嚴格遞減)
-while (!s.empty() && nums[s.top()] < nums[i])  // 不允許相等
-
 // Monotonic Non-increasing (非遞增 = 允許相等)
-while (!s.empty() && nums[s.top()] <= nums[i])  // 允許相等
+while (!s.empty() && nums[s.top()] < nums[i])  // 相等時保留
+
+// Strictly Decreasing (嚴格遞減)
+while (!s.empty() && nums[s.top()] <= nums[i])  // 相等時也 pop
 ```
 
 根據題目需求選擇是否接受相等元素（影響是否記錄重複值）。

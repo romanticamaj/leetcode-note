@@ -1,124 +1,108 @@
-# 單調棧：內部搜尋空間 / Stack Internal Search Pattern
+# 單調棧：Invariant 設計與邊界結算 (Boundary Finalization) 心法
 
-## 🧠 核心哲學
+技巧摘要：Monotonic Stack + Boundary Finalization + Contribution Counting
 
-當單調棧的 invariant 被違反時，**棧內殘留元素形成可查詢的搜尋空間**。除了使用 `popped` 和 `current` 的兩索引互動，你還能訪問**棧的深層元素** (`s.top()` after pop) 實現**三索引協作**，從而解決需要「邊界-中間-邊界」結構的問題。
+## 🧠 核心思路：先問 pop 能確定什麼
 
-**核心洞察**: Stack 不僅儲存「待處理元素」，更是一個**分層可查詢的索引庫**。
+**用 invariant 保存尚未確定的資訊；當新元素讓邊界確定時，pop 並結算。**
 
----
+單調性是讓待處理元素有序、能從頂端依序結算的工具。設計時先問「元素正在等什麼事件？事件發生後，哪些資訊就確定了？」再推導比較條件與單調方向。
 
-## 核心概念：分層索引互動
+新元素若直接入棧會違反單調性，就先 pop 舊元素。這不只是在恢復排序：在邊界類題目中，**pop 的觸發條件本身，就是右界已確定的證據**。計算則使用另一組已證明的性質，例如左界關係與端點選擇數。
 
-### 演進階段
+本篇延伸 [搜尋空間轉換](02-Search_Space_Conversion.md)：從記錄下一個更大／更小的位置，進一步使用 pop 後的棧頂完成 `left–mid–right` 計算。它適用於邊界與貢獻類問題，不代表所有單調棧題目都使用同一個結算公式。
+
+## 🧩 設計流程：等待事件 → Invariant → 結算
+
+以「每個元素作為子陣列最大值的貢獻」為例：
+
+| 設計問題 | 本例的答案 |
+| --- | --- |
+| 元素等待什麼？ | 右邊第一個嚴格更大的值 |
+| 何時可以結算？ | `nums[right] > nums[st.top()]`，或掃描結束 |
+| 如何依序觸發？ | 值由棧底到棧頂 non-increasing |
+| 需要保留什麼？ | index；比較時取值，計數時取距離 |
+| pop 後還能知道什麼？ | 新棧頂是左邊最近的大於等於自己的位置 |
+| 用什麼算答案？ | 元素值 × 左端點選擇數 × 右端點選擇數 |
+
+### 三個互相配合的 invariant
+
+1. **位置順序**：棧中 index 嚴格遞增，保留由左到右的相對位置。
+2. **值的順序**：對應值 non-increasing，較小的待處理元素在頂端，遇更大值時可以連續 pop。
+3. **待結算語意**：每個留在棧內的 index，尚未遇到右邊嚴格更大的值；遇到時即可永久結算，不必再放回。
+
+對 `mid` 而言，若更早已有嚴格更大的值，它早已被 pop；因此目前觸發 pop 的位置就是第一個右界。pop 後的新棧頂則提供左側最近的大於等於邊界。
+
+## 左右界確定後，另外推導計數公式
+
+固定 `mid`，設 pop 後的棧頂為 `left`，目前掃描位置為 `right`。兩個邊界皆不包含：
 
 ```text
-Level 1 (基礎): 雙索引互動
-    popped ←→ current
-    用途: 下一個更大/更小元素查詢
-
-Level 2 (進階): 三索引協作  ← 本文重點
-    s.top() ←→ popped ←→ current
-    用途: 區域累積、邊界計算
+left < 起點 <= mid <= 終點 < right
+左端點選擇：(left, mid]  → mid - left 個
+右端點選擇：[mid, right) → right - mid 個
 ```
 
-### 狀態定義
+左右端點獨立選擇，所以子陣列數是 `(mid - left) * (right - mid)`。
+
+**兩邊都包含 mid，是分別選起點、終點；不是把陣列分成兩段，不需要讓其中一邊少算 mid。**
+
+例如 `[1,3,2,4]`：讀到 `4`，先 pop `2`，再 pop `3`。對 index `1` 的 `3`，`left=-1`、`right=3`，因此有 `2 × 2 = 4` 個子陣列：`[3]`、`[1,3]`、`[3,2]`、`[1,3,2]`。
+
+### 相等值也要有歸屬規則
+
+只在遇到嚴格更大值時 pop，會把相等值留在 stack。此時左界是 **大於等於**，右界是 **嚴格大於**，跨越相等最大值的子陣列歸給其中最左者。
+
+例如 `[3,3]`，尾端結算時，右邊的 `3` 負責 1 個，左邊的 `3` 負責 2 個，整段不會被重複計算。**兩側的嚴格性必須配合，不能各自隨意選擇。**
+
+## C++ 範例：最大值貢獻結算
 
 ```cpp
-// 關鍵：Pop 後棧頂成為「第二邊界」
-struct LayeredState {
-    int current;       // 右邊界 (觸發違規的元素)
-    int popped;        // 中間元素 (被彈出的元素)
-    int leftBoundary;  // 左邊界 (pop 後的 s.top())
-};
-```
+#include <stack>
+#include <vector>
 
----
+long long sumOfSubarrayMaximums(const std::vector<int>& nums) {
+    const int n = static_cast<int>(nums.size());
+    std::stack<int> st;
+    long long total = 0;
 
-## 通用模板 / General Template
-
-```cpp
-template<typename T>
-Result computeWithBoundaries(const vector<T>& arr) {
-    stack<int> s;
-    Result result = initResult();
-
-    for (int i = 0; i < arr.size(); ++i) {
-        while (!s.empty() && violatesInvariant(arr[s.top()], arr[i])) {
-            int mid = s.top(); s.pop();  // 第一層：中間元素
-
-            // 🔑 關鍵：查詢第二層
-            if (!s.empty()) {
-                int left = s.top();  // 第二層：左邊界（不 pop）
-
-                // 三索引協作計算
-                result += compute(left, mid, i, arr);
-            }
+    for (int right = 0; right <= n; ++right) {
+        // right == n：結算剩餘元素；短路判斷避免讀取 nums[n]。
+        while (!st.empty() &&
+               (right == n || nums[st.top()] < nums[right])) {
+            const int mid = st.top();
+            st.pop();
+            const int left = st.empty() ? -1 : st.top();
+            total += 1LL * nums[mid] * (mid - left) * (right - mid);
         }
-        s.push(i);
+        if (right < n) st.push(right);
     }
-    return result;
+    return total;
 }
 ```
 
----
+求最小值時，等待事件改為嚴格更小值，對應 non-decreasing stack；端點選擇數的推導相同。數值與結果須能容納於 `long long`。
 
-## ⚠️ 常見陷阱 / Common Pitfalls
+## ⚠️ 常見陷阱
 
-### 1. 忘記雙重空檢查 ⭐
+- **只背單調方向**：先說明 pop 為何代表資訊確定，再推導維持什麼順序。
+- **比較值與 index**：stack 存 index，應比較 `nums[st.top()]`。
+- **pop 後為空就跳過**：貢獻計數可用 `left=-1` 延伸到開頭；是否需要實際左牆，取決於題目。
+- **套錯公式**：`right-left-1` 是排除兩個邊界後的區間寬度；`(mid-left)*(right-mid)` 是端點組合數。先寫合法範圍，不能互換。
+- **用 `max(count, 1)` 補 off-by-one**：固定包含 mid 的起終點各至少一種，正確區間公式自然會算到自己。
+- **依賴極值 sentinel**：若輸入可等於 sentinel，嚴格比較不會清棧；尾端直接強制結算較清楚。
+- **相等值重複歸屬**：說清楚左界與右界各包含哪種大小關係，再確認每個子陣列恰好歸給一個代表。
 
-```cpp
-// ❌ 錯誤：pop 後直接用 s.top()
-int mid = s.top(); s.pop();
-int left = s.top();  // 崩潰！Stack 可能已空
+## ⏱️ 複雜度
 
-// ✅ 正確：pop 後再次檢查
-int mid = s.top(); s.pop();
-if (!s.empty()) {
-    int left = s.top();  // 安全訪問第二層
-}
-```
+每個 index 入棧、出棧各一次，所有 pop 合計 O(n)；時間 O(n)、輔助空間 O(n)。
 
-**核心**：`while` 的空檢查保證「能 pop」，但不保證「pop 後還有元素」。
+## ✅ 檢查清單與面試話術
 
-### 2. 寬度計算錯誤
+- [ ] stack 裡的元素還在等待什麼？
+- [ ] 新元素為何是第一個符合條件的右界？
+- [ ] pop 後的頂端代表哪一種左界？為空怎麼辦？
+- [ ] 相等值歸給誰？掃描結束如何結算？
+- [ ] 公式是在算區間寬度，還是左右端點的選擇數？
 
-```cpp
-// ❌ 錯誤：包含邊界本身
-int w = right - left;
-
-// ✅ 正確：排除兩端邊界
-int w = right - left - 1;
-
-// 範例：left=1, right=4
-// 中間元素索引: [2, 3] → 寬度 = 2
-```
-
----
-
-## 何時使用此模式？
-
-**識別信號**：
-
-- 需要**三個位置**協作計算（left-mid-right）
-- 需要知道「被 pop 元素」與「Stack 內剩餘元素」的關係
-- 計算公式包含 `f(left, mid, right)` 形式
-
-**與 Level 1 的區別**：
-
-| 特徵       | Search Space (L1) | Internal Search (L2) |
-| ---------- | ----------------- | -------------------- |
-| 索引數     | 2 個              | **3 個**             |
-| Pop 後操作 | 記錄關係          | **查詢 Stack 深層**  |
-
----
-
-## ✅ 檢查清單
-
-- [ ] 問題需要三索引協作？
-- [ ] Pop 後加上 `if (!s.empty())` 檢查？
-- [ ] 寬度計算用 `right - left - 1`？
-
----
-
-**心法**: 單調棧是分層可查的索引庫。違規時查詢深層 = 解鎖多索引協作。
+> 我先定義元素等待的右界條件，再用單調性維護待處理 index。觸發 pop 時右界確定，pop 後的棧頂提供左界；最後依合法端點範圍推導貢獻，而不是只為了恢復單調性而刪除元素。
