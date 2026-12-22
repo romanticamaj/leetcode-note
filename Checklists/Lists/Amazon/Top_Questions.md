@@ -14,7 +14,7 @@
 
 - 🟢 Easy／🟡 Medium／🔴 Hard；🔒 表示題目需要 Premium。
 - 完成勾選只依 [Practice Log](../../Practice_Log.md) 的紀錄；已刷不代表已完成所有變體或能獨立重寫。
-- **已刷：27 / 50**（2026-12-07 依日誌核對）。本檔未納入 `scripts/sync_lists.py` 的自動同步範圍；後續更新完成狀態仍須核對 Practice Log。
+- **已刷：30 / 50**（2026-12-23 依日誌核對）。本檔未納入 `scripts/sync_lists.py` 的自動同步範圍；後續更新完成狀態仍須核對 Practice Log。
 
 ## OA 複習建議
 
@@ -28,7 +28,7 @@
 
 **1268 → 1864 → 2104 → 2262 → 472 → 2398**
 
-先完成前三題，再進後三題；此順序依目前練習進度安排，不代表 Amazon 出題頻率排名。
+前四題已完成（2026-12-14），接續 **472 → 2398**；此順序依目前練習進度安排，不代表 Amazon 出題頻率排名。
 
 1. [1268. Search Suggestions System](https://leetcode.com/problems/search-suggestions-system/) — 🟡 Medium
 2. [1864. Minimum Number of Swaps to Make the Binary String Alternating](https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-binary-string-alternating/) — 🟡 Medium
@@ -57,7 +57,7 @@
 - [ ] **2386.** [Find the K-Sum of an Array](https://leetcode.com/problems/find-the-k-sum-of-an-array/) — 🔴 Hard
 - [ ] **2102.** [Sequentially Ordinal Rank Tracker](https://leetcode.com/problems/sequentially-ordinal-rank-tracker/) — 🔴 Hard
 - [x] **545.** [Boundary of Binary Tree](https://leetcode.com/problems/boundary-of-binary-tree/) — 🟡 Medium 🔒 · <sub>✔ 2026-11-05</sub>
-- [ ] **2262.** [Total Appeal of A String](https://leetcode.com/problems/total-appeal-of-a-string/) — 🔴 Hard
+- [x] **2262.** [Total Appeal of A String](https://leetcode.com/problems/total-appeal-of-a-string/) — 🔴 Hard · <sub>✔ 2026-12-14</sub>
 - [x] **1710.** [Maximum Units on a Truck](https://leetcode.com/problems/maximum-units-on-a-truck/) — 🟢 Easy · <sub>✔ 2026-12-07</sub>
 - [x] **295.** [Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/) — 🔴 Hard · <sub>✔ 2026-09-27</sub>
 - [x] **42.** [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) — 🔴 Hard · <sub>✔ 2026-09-18</sub>
@@ -65,7 +65,7 @@
 - [ ] **1603.** [Design Parking System](https://leetcode.com/problems/design-parking-system/) — 🟢 Easy
 - [x] **49.** [Group Anagrams](https://leetcode.com/problems/group-anagrams/) — 🟡 Medium · <sub>✔ 2026-09-18</sub>
 - [ ] **2214.** [Minimum Health to Beat Game](https://leetcode.com/problems/minimum-health-to-beat-game/) — 🟡 Medium 🔒
-- [x] **2104.** [Sum of Subarray Ranges](https://leetcode.com/problems/sum-of-subarray-ranges/) — 🟡 Medium
+- [x] **2104.** [Sum of Subarray Ranges](https://leetcode.com/problems/sum-of-subarray-ranges/) — 🟡 Medium · <sub>✔ 2026-12-12</sub>
 - [ ] **2272.** [Substring With Largest Variance](https://leetcode.com/problems/substring-with-largest-variance/) — 🔴 Hard
 - [ ] **2355.** [Maximum Number of Books You Can Take](https://leetcode.com/problems/maximum-number-of-books-you-can-take/) — 🔴 Hard 🔒
 - [ ] **1291.** [Sequential Digits](https://leetcode.com/problems/sequential-digits/) — 🟡 Medium
@@ -73,7 +73,7 @@
 - [ ] **818.** [Race Car](https://leetcode.com/problems/race-car/) — 🔴 Hard
 - [x] **200.** [Number of Islands](https://leetcode.com/problems/number-of-islands/) — 🟡 Medium · <sub>✔ 2026-09-14</sub>
 - [ ] **1597.** [Build Binary Expression Tree From Infix Expression](https://leetcode.com/problems/build-binary-expression-tree-from-infix-expression/) — 🔴 Hard 🔒
-- [x] **1864.** [Minimum Number of Swaps to Make the Binary String Alternating](https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-binary-string-alternating/) — 🟡 Medium
+- [x] **1864.** [Minimum Number of Swaps to Make the Binary String Alternating](https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-binary-string-alternating/) — 🟡 Medium · <sub>✔ 2026-12-08</sub>
 - [ ] **588.** [Design In-Memory File System](https://leetcode.com/problems/design-in-memory-file-system/) — 🔴 Hard 🔒
 - [ ] **2193.** [Minimum Number of Moves to Make Palindrome](https://leetcode.com/problems/minimum-number-of-moves-to-make-palindrome/) — 🔴 Hard
 - [x] **937.** [Reorder Data in Log Files](https://leetcode.com/problems/reorder-data-in-log-files/) — 🟡 Medium · <sub>✔ 2026-11-08</sub>
