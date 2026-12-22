@@ -2,6 +2,26 @@
 
 ---
 
+## 2026-12-23
+
+- 560. Subarray Sum Equals K
+
+**心得**：
+- 560：一開始還是衝進去 dp……結果其實要用 subarray 另外一個常見解法：prefix sum 跟 hashmap 快速查找，就可以做到 O(n)。
+  - 知道 dp 不可行後，馬上想起 subarray 另外兩個常見的範式：prefix sum 跟 sliding window。sliding window 要有 monotonic property，這個明顯沒有；而且又要處理 "sum"，自然就是跳進 prefix sum。
+  - 從時間分析上就可以知道 dynamic programming 不可行；常見的背包問題解法又是處理 sequence 的。
+  - Time taken：15m 51s。
+
+**LLM 點評**：
+model: Opus 5.6
+- 560：技巧摘要：Running Prefix Sum + Frequency Hash Map。依提供的最終程式推理正確，本次未編譯或執行，未收到 LeetCode 通過的明確回報。自己察覺 DP 方向不對後，經 DP 診斷與「固定 i、延伸 j 是否要重新加總」的方向提示，再寫出 O(n) 版本；提示未提到 prefix sum 或 hashmap，但仍不記為無提示獨立完成。
+  - DP 版的問題：「考慮到第 i 個元素、總和為 w」是背包的 subsequence 狀態，沒有表達連續；總和範圍可達 ±2×10⁷，乘上 n 約 8×10¹¹ 個狀態，成本也不可行。11/22 同樣先走 DP，因此要練的是動手前兩問：狀態是否涵蓋題目限制？狀態數量是否跑得動？
+  - 用排除法選範式是有效的：先以成本排除 DP，再以缺少單調性排除 sliding window。缺少單調性的具體原因是 nums 可為負數或 0：右端延伸時總和不一定變大，左端收縮時也不一定變小，因此無法由目前總和決定該移動哪一端。若元素全為正數，sliding window 就可行。背包處理的是 subsequence／subset（可跳過元素），subarray 則必須連續。
+  - 可複用的觸發點：看到「連續子陣列＋總和＋計數」，先把區間和寫成兩個 prefix 相減，再問固定右端點時要找哪個歷史值、出現幾次。hashmap[0]=1 代表空 prefix，不是整個陣列；它讓所有從 index 0 開始的子陣列都能計入。先查詢再放入，避免 k=0 時與自己配對成空子陣列。
+  - 平均時間 O(n)、額外空間 O(n)，hash 嚴重碰撞時最壞時間 O(n²)。contains 後再用 [] 會查兩次，可改用 find；此清理尚未套用。
+
+---
+
 ## 2026-12-14
 
 - 2262. Total Appeal of A String
